@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meydan Halı | Premium Komple Sistem & CRM</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        navy: { 50: '#f0f4f8', 100: '#d9e2ec', 800: '#112240', 900: '#0A192F', 950: '#050c17' },
+                        gold: { 300: '#fde047', 400: '#EAB308', 500: '#D4AF37', 600: '#B49020', 700: '#856a16' }
+                    },
+                    boxShadow: {
+                        'premium': '0 12px 50px -12px rgba(0,0,0,0.08)',
+                        'gold-glow': '0 0 25px rgba(212,175,55,0.3)',
+                        'saas': '0 8px 30px rgb(0 0 0 / 0.04)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; overflow-x: hidden; color: #334155; }
+        
+        /* Animasyonlar */
+        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .stagger-1 { animation-delay: 0.05s; } .stagger-2 { animation-delay: 0.1s; } .stagger-3 { animation-delay: 0.15s; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Modern UI Elements */
+        .glass-nav { background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.03); }
+        .glass-card { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.6); }
+        
+        /* Login Glass Effect */
+        .glass-login {
+            background: rgba(10, 25, 47, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-sidebar { min-height: 100vh; }
+        input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        
+        .tab-active { border-bottom: 3px solid #D4AF37; color: #0A192F; font-weight: 700; }
+        .tab-inactive { color: #64748b; font-weight: 500; border-bottom: 3px solid transparent; }
+        .tab-inactive:hover { color: #0A192F; }
+
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-container img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-zoom-container:hover img { transform: scale(1.05); }
+
+        /* Switch Toggle Styling */
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: #D4AF37; }
+        input:checked + .slider:before { transform: translateX(20px); }
+        
+        /* Glass Dashboard Cards */
+        .saas-card { background: #ffffff; border: 1px solid #e2e8f0; transition: all 0.3s ease; }
+        .saas-card:hover { transform: translateY(-3px); border-color: #D4AF37; box-shadow: 0 10px 25px -5px rgba(212,175,55,0.1); }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full top-0 z-50 transition-all duration-500" id="navbar">
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer group" onclick="navigate('#/')">
+                    <i class="ph-fill ph-rug text-gold-500 text-3xl mr-2 group-hover:rotate-12 transition duration-300"></i>
+                    <span class="font-bold text-2xl tracking-tight text-navy-900">Meydan<span class="text-gold-500">Halı</span></span>
+                </div>
+                
+                <!-- Masaüstü Linkler -->
+                <div class="hidden lg:flex space-x-8 items-center" id="nav-links">
+                    <a href="#/" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">Ana Sayfa</a>
+                    <a href="#/products" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">Koleksiyonlar</a>
+                    <a href="#/campaigns" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">Kampanyalar</a>
+                    <a href="#/about" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">Hakkımızda</a>
+                    <a href="#/faq" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">S.S.S</a>
+                    <a href="#/contact" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition">İletişim</a>
+                </div>
+
+                <!-- İletişim CTA -->
+                <div class="hidden lg:flex items-center">
+                    <button onclick="window.open('https://wa.me/905550000000', '_blank')" class="flex items-center gap-2 bg-navy-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gold-500 transition shadow-lg hover:shadow-gold-glow">
+                        <i class="ph-fill ph-whatsapp-logo text-lg text-green-400"></i> Bize Ulaşın
+                    </button>
+                </div>
+
+                <!-- Mobil Menü Butonu -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-navy-900 hover:text-gold-500 focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobil Menü İçeriği -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl pb-6 px-4">
+            <div class="flex flex-col space-y-4 pt-4">
+                <a href="#/" class="text-lg font-medium text-slate-800 border-b border-slate-50 pb-2" onclick="toggleMobileMenu(true)">Ana Sayfa</a>
+                <a href="#/products" class="text-lg font-medium text-slate-800 border-b border-slate-50 pb-2" onclick="toggleMobileMenu(true)">Koleksiyonlar</a>
+                <a href="#/campaigns" class="text-lg font-medium text-slate-800 border-b border-slate-50 pb-2" onclick="toggleMobileMenu(true)">Kampanyalar</a>
+                <a href="#/about" class="text-lg font-medium text-slate-800 border-b border-slate-50 pb-2" onclick="toggleMobileMenu(true)">Hakkımızda</a>
+                <a href="#/faq" class="text-lg font-medium text-slate-800 border-b border-slate-50 pb-2" onclick="toggleMobileMenu(true)">S.S.S</a>
+                <a href="#/contact" class="text-lg font-medium text-slate-800 pb-2" onclick="toggleMobileMenu(true)">İletişim</a>
+                <button onclick="window.open('https://wa.me/905550000000', '_blank')" class="w-full bg-navy-900 text-white py-3 rounded-lg font-medium mt-4 flex justify-center items-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-xl text-green-400"></i> WhatsApp Destek
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik Alanı -->
+    <main id="app" class="flex-grow pt-20"></main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-navy-900 text-slate-300 pt-20 pb-10 mt-auto border-t-[6px] border-gold-500">
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Footer 1 -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="ph-fill ph-rug text-gold-500 text-3xl mr-2"></i>
+                        <span class="font-bold text-2xl tracking-tight text-white">Meydan<span class="text-gold-500">Halı</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6 text-slate-400">Yaşam alanlarınızı baştan yaratan benzersiz dokular, modern tasarımlar ve ebedi şıklık. 1998'den beri kalitenin adresi.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <!-- Footer 2 -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 uppercase tracking-wider text-sm">Hızlı Linkler</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#/products" class="hover:text-gold-400 transition text-sm">Tüm Koleksiyonlar</a></li>
+                        <li><a href="#/campaigns" class="hover:text-gold-400 transition text-sm">Aktif Kampanyalar</a></li>
+                        <li><a href="#/about" class="hover:text-gold-400 transition text-sm">Hakkımızda</a></li>
+                        <li><a href="#/faq" class="hover:text-gold-400 transition text-sm">Sıkça Sorulan Sorular</a></li>
+                        <li><a href="#/testimonials" class="hover:text-gold-400 transition text-sm">Müşteri Yorumları</a></li>
+                    </ul>
+                </div>
+                <!-- Footer 3 -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 uppercase tracking-wider text-sm">Kategoriler</h3>
+                    <ul class="space-y-3" id="footer-categories">
+                        <!-- Kategoriler dinamik doldurulacak -->
+                    </ul>
+                </div>
+                <!-- Footer 4 -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 uppercase tracking-wider text-sm">İletişim</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-gold-500 text-xl mt-0.5"></i>
+                            <span class="text-sm">Merkez Mah. Halıcılar Cad. No:123<br>Şişli / İstanbul</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-gold-500 text-xl"></i>
+                            <span class="text-sm">+90 (555) 000 00 00</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope text-gold-500 text-xl"></i>
+                            <span class="text-sm">info@meydanhali.com.tr</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-slate-500">© 2026 Meydan Halı. Tüm hakları saklıdır.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition">Gizlilik Politikası</a>
+                    <a href="#" class="hover:text-white transition">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 z-[999] bg-white border border-slate-100 text-slate-800 px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 w-80">
+        <i class="ph-fill ph-check-circle text-gold-500 text-2xl" id="toast-icon"></i>
+        <div class="flex-1">
+            <h4 class="font-bold text-sm" id="toast-title">Başarılı</h4>
+            <span id="toast-msg" class="text-xs text-slate-500 block mt-0.5">İşlem başarıyla tamamlandı.</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. GLOBAL AYARLAR & MOCK DATA ---
+        const ADMIN_PASS = "admin";
+        const WHATSAPP_NUM = "905550000000";
+
+        // Varsayılan Kategoriler
+        const defaultCategories = [
+            { id: "c1", name: "Modern", icon: "ph-grid-four", sortOrder: 1 },
+            { id: "c2", name: "Klasik", icon: "ph-flower-lotus", sortOrder: 2 },
+            { id: "c3", name: "Yıkanabilir", icon: "ph-drop", sortOrder: 3 },
+            { id: "c4", name: "Çocuk", icon: "ph-baby", sortOrder: 4 }
+        ];
+
+        // Varsayılan Kampanyalar
+        const defaultCampaigns = [
+            { 
+                id: "camp1", 
+                title: "Yaz Koleksiyonunda Büyük Fırsat", 
+                desc: "Seçili modern ve klasik halılarda %30'a varan indirimleri ve kapıda ödeme kolaylığını kaçırmayın.", 
+                image: "https://images.unsplash.com/photo-1583847268964-b28e51136bcf?auto=format&fit=crop&w=1200&q=80",
+                buttonText: "Koleksiyonu İncele",
+                link: "#/products",
+                active: true,
+                sortOrder: 1
+            },
+            { 
+                id: "camp2", 
+                title: "Yıkanabilir Modellerde 2 Al 1 Öde", 
+                desc: "Pratik temizlenen, kaymaz tabanlı banyo ve antre yolluklarında net kampanya fırsatını yakalayın.", 
+                image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80",
+                buttonText: "Hemen Sipariş Ver",
+                link: "#/products",
+                active: true,
+                sortOrder: 2
+            }
+        ];
+
+        const mockProducts = [
+            {
+                id: "p1", name: "Premium İskandinav Modern Halı", price: 3500, discountPrice: 2450, stock: 15, category: "Modern",
+                shortDesc: "Minimalist tasarımlı, yumuşak dokulu modern halı.",
+                longDesc: "Evinizin her köşesine şıklık katacak İskandinav tarzı modern halı. Yüksek kalite iplikten üretilmiştir, toz tutmaz ve kolay temizlenir. Antialerjik yapısıyla çocuklu evler için idealdir.",
+                images: [
+                    "https://images.unsplash.com/photo-1552858725-2758b5fb1286?auto=format&fit=crop&w=1200&q=80",
+                    "https://images.unsplash.com/photo-1574870111867-089730e5a72b?auto=format&fit=crop&w=800&q=80"
+                ],
+                specs: { material: "Polipropilen & Akrilik", color: "Gri, Krem, Bej", thickness: "12 mm", usage: "Salon, Yatak Odası", washing: "Profesyonel yıkama. Robot süpürgeye uygun.", warranty: "2 Yıl" },
+                variants: [ { size: "160x230 cm", price: 2450 }, { size: "200x290 cm", price: 3800 } ],
+                isFeatured: true,
+                isCampaignProduct: true,
+                showOnHome: true
+            },
+            {
+                id: "p2", name: "Klasik Anadolu Motifli Uşak Halısı", price: 5200, discountPrice: null, stock: 8, category: "Klasik",
+                shortDesc: "Geleneksel dokunuşları modern kalitede sunan şaheser.",
+                longDesc: "El dokuması hissiyatı veren, özel tezgahlarda üretilmiş klasik motifli halı. Yün tuşeli iplikleri sayesinde basım konforu en üst düzeydedir. Yıllar geçtikçe değerlenen eşsiz tasarım.",
+                images: ["https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1200&q=80"],
+                specs: { material: "Yün Tuşeli Akrilik", color: "Bordo, Lacivert, Altın", thickness: "14 mm", usage: "Salon, Oturma Odası", washing: "Özel şampuan ile yıkanmalıdır.", warranty: "5 Yıl" },
+                variants: [ { size: "160x230 cm", price: 5200 }, { size: "200x290 cm", price: 7900 } ],
+                isFeatured: true,
+                isCampaignProduct: false,
+                showOnHome: true
+            },
+            {
+                id: "p3", name: "Ultra Yumuşak Peluş Post (Yıkanabilir)", price: 1200, discountPrice: 850, stock: 30, category: "Yıkanabilir",
+                shortDesc: "Çamaşır makinesinde yıkanabilen ultra yumuşak post.",
+                longDesc: "Yatak odası veya banyolar için mükemmel uyum. Kaymaz dökülmez tabanı ve ultra yumuşak yapısıyla adımlarınızı bulutların üzerinde hissettirir.",
+                images: ["https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80"],
+                specs: { material: "Mikrofiber Peluş", color: "Beyaz, Pudra, Antrasit", thickness: "25 mm", usage: "Yatak Odası, Banyo", washing: "30 derecede makinede yıkanabilir.", warranty: "1 Yıl" },
+                variants: [ { size: "80x150 cm", price: 850 }, { size: "100x200 cm", price: 1200 }, { size: "120x180 cm", price: 1600 } ],
+                isFeatured: false,
+                isCampaignProduct: true,
+                showOnHome: true
+            }
+        ];
+
+        // Hazır Demo Müşteri Bilgileri (Dashboard & CRM için verimli başlangıç sağlar)
+        const demoCustomers = [
+            { 
+                id: "c_demo1", 
+                name: "Ahmet Yılmaz", 
+                phone: "0532 111 2233", 
+                address: "Hürriyet Mah. Vatan Cad. No:12, Kağıthane / İstanbul", 
+                notes: "Salon halısı için 3 taksit anlaşıldı. Her ayın 15'inde ödeme yapacak.",
+                purchases: [ { desc: "Premium İskandinav Modern Halı (200x290 cm)", amount: 3800, date: "2026-05-10T12:00:00.000Z" } ],
+                payments: [ { amount: 1800, note: "Peşinat Elden Alındı", date: "2026-05-10T12:15:00.000Z" } ]
+            },
+            {
+                id: "c_demo2",
+                name: "Ayşe Kaya",
+                phone: "0544 333 4455",
+                address: "Karanfil Sokak Huzur Apt. Kat:3, Beşiktaş / İstanbul",
+                notes: "Yıkanabilir peluş halılardan sipariş verdi. Peşin çalışıldı.",
+                purchases: [ { desc: "Ultra Yumuşak Peluş Post (120x180 cm)", amount: 1600, date: "2026-06-01T10:00:00.000Z" } ],
+                payments: [ { amount: 1600, note: "Kredi Kartı Tek Çekim", date: "2026-06-01T10:05:00.000Z" } ]
+            }
+        ];
+
+        // System State
+        let state = {
+            products: JSON.parse(localStorage.getItem('mh_products_v2')) || mockProducts,
+            customers: JSON.parse(localStorage.getItem('mh_customers_v2')) || demoCustomers,
+            categories: JSON.parse(localStorage.getItem('mh_categories_v2')) || defaultCategories,
+            campaigns: JSON.parse(localStorage.getItem('mh_campaigns_v2')) || defaultCampaigns,
+            isAuth: localStorage.getItem('mh_auth') === 'true'
+        };
+
+        function saveData() {
+            localStorage.setItem('mh_products_v2', JSON.stringify(state.products));
+            localStorage.setItem('mh_customers_v2', JSON.stringify(state.customers));
+            localStorage.setItem('mh_categories_v2', JSON.stringify(state.categories));
+            localStorage.setItem('mh_campaigns_v2', JSON.stringify(state.campaigns));
+            renderFooterCategories();
+        }
+
+        // --- 2. YARDIMCI FONKSİYONLAR ---
+        const formatMoney = (amount) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(amount);
+        const generateId = () => '_' + Math.random().toString(36).substr(2, 9);
+        const formatDate = (dateStr) => {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+        };
+        
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+            
+            if (type === 'success') {
+                icon.className = 'ph-fill ph-check-circle text-gold-500 text-3xl';
+                toast.classList.add('border-green-100'); toast.classList.remove('border-red-100');
+            } else {
+                icon.className = 'ph-fill ph-warning-circle text-red-500 text-3xl';
+                toast.classList.add('border-red-100'); toast.classList.remove('border-green-100');
+            }
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 4000);
+        }
+
+        function wMsg(text) { return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`; }
+
+        function renderFooterCategories() {
+            const container = document.getElementById('footer-categories');
+            if (container) {
+                container.innerHTML = state.categories.slice(0, 5).map(c => `
+                    <li><a href="#/products" onclick="setTimeout(() => setCategory('${c.name}'), 100)" class="hover:text-gold-400 transition text-sm">${c.name} Halılar</a></li>
+                `).join('');
+            }
+        }
+
+        // --- 3. ROUTING SİSTEMİ ---
+        window.navigate = function(hash) {
+            window.location.hash = hash;
+        };
+
+        window.addEventListener('hashchange', router);
+        window.addEventListener('load', () => {
+            router();
+            renderFooterCategories();
+        });
+
+        function router() {
+            const hash = window.location.hash || '#/';
+            const app = document.getElementById('app');
+            const navbar = document.getElementById('navbar');
+            const footer = document.getElementById('footer');
+            
+            app.innerHTML = '';
+            window.scrollTo(0, 0);
+
+            const isAdminRoute = hash.startsWith('#/admin');
+            
+            if (isAdminRoute) {
+                navbar.classList.add('hidden');
+                footer.classList.add('hidden');
+                app.classList.remove('pt-20');
+                
+                if (!state.isAuth) {
+                    renderAdminLogin(app);
+                    return;
+                }
+                renderAdminLayout(app, hash);
+            } else {
+                navbar.classList.remove('hidden');
+                footer.classList.remove('hidden');
+                app.classList.add('pt-20');
+                
+                if (hash === '#/') renderHome(app);
+                else if (hash === '#/products') renderProducts(app);
+                else if (hash.startsWith('#/product/')) renderProductDetail(app, hash.split('/')[2]);
+                else if (hash === '#/about') renderAbout(app);
+                else if (hash === '#/faq') renderFAQ(app);
+                else if (hash === '#/contact') renderContact(app);
+                else if (hash === '#/campaigns') renderCampaigns(app);
+                else if (hash === '#/testimonials') renderTestimonials(app);
+                else renderHome(app);
+            }
+            
+            window.toggleMobileMenu(true);
+        }
+
+        window.toggleMobileMenu = function(forceClose = false) {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) {
+                if (forceClose) menu.classList.add('hidden');
+                else menu.classList.toggle('hidden');
+            }
+        };
+
+        // --- 4. FRONTEND VIEWS ---
+
+        function renderHome(container) {
+            const activeCampaigns = state.campaigns.filter(c => c.active).sort((a,b) => a.sortOrder - b.sortOrder);
+            const featuredProducts = state.products.filter(p => p.isFeatured && p.showOnHome);
+            const dealProducts = state.products.filter(p => p.isCampaignProduct && p.showOnHome);
+
+            let heroSection = '';
+            if (activeCampaigns.length > 0) {
+                const firstCamp = activeCampaigns[0];
+                heroSection = `
+                <section class="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden bg-navy-950 fade-in">
+                    <img src="${firstCamp.image}" alt="${firstCamp.title}" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent"></div>
+                    
+                    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto slide-up">
+                        <span class="block text-gold-500 font-semibold tracking-[0.2em] uppercase mb-6 text-sm md:text-base">Meydan Halı Kampanya Sezonu</span>
+                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight tracking-tight">${firstCamp.title}</h1>
+                        <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 font-light">${firstCamp.desc}</p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                            <button onclick="navigate('${firstCamp.link}')" class="w-full sm:w-auto bg-gold-500 text-navy-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-gold-400 hover:-translate-y-1 transition-all duration-300 shadow-premium hover:shadow-gold-glow">
+                                ${firstCamp.buttonText}
+                            </button>
+                            <button onclick="window.open('${wMsg('Merhaba, güncel kampanyalarınız hakkında bilgi almak istiyorum.')}')" class="w-full sm:w-auto bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="ph ph-whatsapp-logo text-2xl"></i> Bizimle Konuşun
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            } else {
+                heroSection = `
+                <section class="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden bg-navy-950 fade-in">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" alt="Hero Background" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent"></div>
+                    
+                    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto slide-up">
+                        <span class="block text-gold-500 font-semibold tracking-[0.2em] uppercase mb-6 text-sm md:text-base">Meydan Halı Premium Dokunuş</span>
+                        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight tracking-tight">Tarzınızı Zemine<br><span class="text-gold-400">Yansıtın</span>.</h1>
+                        <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 font-light">Meydan Halı kalitesiyle evinizin her köşesinde hissedebileceğiniz uzun ömürlü konfor ve zarafet.</p>
+                        <div class="flex items-center justify-center gap-5">
+                            <button onclick="navigate('#/products')" class="bg-gold-500 text-navy-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-gold-400 transition shadow-premium">Koleksiyonu Keşfet</button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+
+            container.innerHTML = `
+                ${heroSection}
+
+                <!-- Kategori Listesi / Hızlı Keşif -->
+                <section class="py-16 bg-white border-b border-slate-100">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-12">
+                            <h2 class="text-2xl font-bold text-navy-900 mb-2">Koleksiyonlarımıza Göre Keşfedin</h2>
+                            <p class="text-slate-500">Mekânınıza en uygun kategoriyi hemen filtreleyin</p>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            ${state.categories.sort((a,b) => a.sortOrder - b.sortOrder).map(cat => `
+                                <div onclick="navigate('#/products'); setTimeout(() => setCategory('${cat.name}'), 100);" class="bg-slate-50 hover:bg-gold-50 border border-slate-100 hover:border-gold-300 p-8 rounded-2xl text-center cursor-pointer transition-all duration-300 group">
+                                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 text-navy-900 text-2xl group-hover:bg-gold-500 group-hover:text-white transition duration-300 shadow-sm">
+                                        <i class="ph ${cat.icon || 'ph-rug'}"></i>
+                                    </div>
+                                    <h3 class="font-bold text-navy-900 text-lg">${cat.name} Halılar</h3>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seçili Kampanyalı Ürünler (Fırsat Bölümü) -->
+                ${dealProducts.length > 0 ? `
+                <section class="py-24 bg-gold-50/50">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                            <div>
+                                <span class="text-gold-600 font-bold uppercase tracking-wider text-sm mb-2 block">Kaçırılmayacak Fırsatlar</span>
+                                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">Seçili İndirimli Ürünler</h2>
+                            </div>
+                            <button onclick="navigate('#/products')" class="text-navy-900 font-bold border-b-2 border-gold-500 pb-1 flex items-center gap-2 hover:text-gold-600 transition">Tüm Fırsatları Gör <i class="ph ph-arrow-right"></i></button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-8">
+                            ${dealProducts.map(p => productCardHtml(p)).join('')}
+                        </div>
+                    </div>
+                </section>
+                ` : ''}
+
+                <!-- Hikaye Tanıtım -->
+                <section class="py-24 bg-white relative">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                            <div class="slide-up">
+                                <span class="text-gold-500 font-bold uppercase tracking-wider text-sm mb-2 block">Biz Kimiz?</span>
+                                <h2 class="text-4xl md:text-5xl font-bold text-navy-900 mb-6 leading-tight">Yarım Asırlık Tecrübe,<br>Modern Çizgiler.</h2>
+                                <p class="text-slate-600 text-lg leading-relaxed mb-6">Meydan Halı olarak, 1998 yılından bu yana sadece bir halı değil; evinize ruh katan, adımlarınızı yumuşatan ve ailenize sıcaklık veren yaşam alanları tasarlıyoruz.</p>
+                                <p class="text-slate-600 text-lg leading-relaxed mb-8">Üretim bandımızdan çıkan her bir ilmekte kalite ve dayanıklılık sözü veriyoruz. Klasikten moderne uzanan geniş yelpazemizle tarzınızı zemine yansıtın.</p>
+                                <button onclick="navigate('#/about')" class="text-navy-900 font-bold border-b-2 border-gold-500 pb-1 hover:text-gold-600 transition flex items-center gap-2">Kurumsal Hikayemiz <i class="ph ph-arrow-right"></i></button>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -inset-4 bg-gold-100 rounded-3xl transform rotate-3"></div>
+                                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80" alt="Halı Üretimi" class="relative rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                                <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-slate-100">
+                                    <div class="bg-navy-900 text-gold-500 p-4 rounded-full"><i class="ph-fill ph-medal text-3xl"></i></div>
+                                    <div>
+                                        <p class="font-bold text-2xl text-navy-900">25+ Yıl</p>
+                                        <p class="text-slate-500 text-sm">Sektör Deneyimi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Öne Çıkan Ürünler -->
+                ${featuredProducts.length > 0 ? `
+                <section class="py-24 bg-slate-50 border-t border-slate-100">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                            <div>
+                                <h2 class="text-4xl font-bold text-navy-900 mb-4">Öne Çıkan Seriler</h2>
+                                <p class="text-slate-600 text-lg">Müşterilerimizin en çok tercih ettiği premium ürünler.</p>
+                            </div>
+                            <button onclick="navigate('#/products')" class="mt-6 md:mt-0 bg-white border border-slate-200 text-navy-900 px-6 py-3 rounded-full font-medium hover:border-navy-900 transition flex items-center gap-2">Tümünü Gör <i class="ph ph-arrow-right"></i></button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                            ${featuredProducts.map(p => productCardHtml(p)).join('')}
+                        </div>
+                    </div>
+                </section>
+                ` : ''}
+
+                <!-- Kampanya Alanı - Yönetilebilir Slider Kartları -->
+                ${activeCampaigns.slice(1).length > 0 ? `
+                <section class="py-24 bg-white">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-3xl md:text-5xl font-bold text-navy-900">Güncel Sezon Kampanyaları</h2>
+                            <p class="text-slate-500 mt-4">İndirimli ürünlerimiz ve sınırlı fırsatlarımız</p>
+                        </div>
+                        <div class="space-y-12">
+                            ${activeCampaigns.slice(1).map((camp, idx) => `
+                                <div class="bg-slate-50 rounded-[2.5rem] overflow-hidden flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} relative shadow-premium border border-slate-100">
+                                    <div class="lg:w-1/2 p-12 md:p-20 flex flex-col justify-center z-10">
+                                        <span class="bg-gold-500 text-white font-bold px-4 py-1.5 rounded-full w-max text-sm mb-6 shadow-md">Fırsat Kampanyası</span>
+                                        <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-6">${camp.title}</h2>
+                                        <p class="text-lg text-slate-700 mb-8 leading-relaxed">${camp.desc}</p>
+                                        <button onclick="navigate('${camp.link}')" class="bg-navy-900 text-white px-8 py-4 rounded-full font-bold w-max hover:bg-navy-800 transition flex items-center gap-2">${camp.buttonText} <i class="ph ph-arrow-right"></i></button>
+                                    </div>
+                                    <div class="lg:w-1/2 h-64 lg:h-auto img-zoom-container">
+                                        <img src="${camp.image}" alt="${camp.title}" class="w-full h-full object-cover min-h-[350px]">
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+                ` : ''}
+
+                <!-- WhatsApp Danışmanlık CTA -->
+                <section class="py-24 bg-slate-100 border-t border-slate-200 text-center">
+                    <div class="max-w-4xl mx-auto px-4">
+                        <i class="ph-fill ph-whatsapp-logo text-7xl text-green-500 mb-6 mx-auto"></i>
+                        <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-6">Karar Veremediniz Mi?</h2>
+                        <p class="text-lg text-slate-600 mb-10">Evinizin fotoğrafını bize WhatsApp üzerinden gönderin, iç mimarlarımız mekanınıza en uygun halıyı size önersin. Ücretsiz danışmanlık hizmetimizden yararlanın.</p>
+                        <button onclick="window.open('${wMsg('Merhaba, ücretsiz dekorasyon danışmanlığı hakkında bilgi almak istiyorum.')}')" class="bg-green-500 text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-green-600 hover:-translate-y-1 transition-all shadow-lg flex items-center justify-center gap-3 mx-auto w-full md:w-auto">
+                            Hemen Mesaj Gönder
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Ürün Kartı Render Güncellemesi
+        function productCardHtml(p, animationClass = '') {
+            const hasDiscount = p.discountPrice && p.discountPrice < p.price;
+            const currentPrice = hasDiscount ? p.discountPrice : p.price;
+            const discountPercentage = hasDiscount ? Math.round(((p.price - p.discountPrice) / p.price) * 100) : 0;
+
+            return `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 overflow-hidden group flex flex-col slide-up ${animationClass}">
+                    <div class="relative h-72 overflow-hidden cursor-pointer bg-slate-50" onclick="navigate('#/product/${p.id}')">
+                        <img src="${p.images[0] || 'https://images.unsplash.com/photo-1552858725-2758b5fb1286?auto=format&fit=crop&w=500&q=80'}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300"></div>
+                        
+                        <!-- Badges -->
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            ${p.stock < 5 && p.stock > 0 ? `<span class="bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">Son ${p.stock} Adet</span>` : ''}
+                            ${p.stock === 0 ? `<span class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">Tükendi</span>` : ''}
+                            ${hasDiscount ? `<span class="bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1"><i class="ph-fill ph-tag"></i> %${discountPercentage} İndirim</span>` : ''}
+                            ${p.isCampaignProduct ? `<span class="bg-navy-900 text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-md">Fırsat Ürünü</span>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-1">
+                        <span class="text-xs font-semibold text-gold-600 uppercase mb-1">${p.category} Koleksiyonu</span>
+                        <h3 class="font-bold text-lg text-navy-900 mb-2 line-clamp-1 group-hover:text-gold-600 transition" title="${p.name}">${p.name}</h3>
+                        <p class="text-sm text-slate-500 mb-6 line-clamp-2 leading-relaxed">${p.shortDesc}</p>
+                        
+                        <div class="mt-auto border-t border-slate-50 pt-4 flex items-center justify-between">
+                            <div>
+                                ${hasDiscount ? `
+                                    <span class="text-xs text-slate-400 line-through block">${formatMoney(p.price)}</span>
+                                    <span class="text-xl font-extrabold text-navy-900">${formatMoney(currentPrice)}</span>
+                                ` : `
+                                    <span class="text-xl font-extrabold text-navy-900">${formatMoney(p.price)}</span>
+                                `}
+                                <span class="text-xs text-slate-400 font-normal block -mt-1">'den başlayan fiyatlarla</span>
+                            </div>
+                            <button onclick="window.open('${wMsg(p.name + ' ürünü ile ilgileniyorum. Stok ve teslimat bilgisi alabilir miyim?')}')" class="w-10 h-10 rounded-full bg-slate-50 text-navy-900 flex items-center justify-center hover:bg-green-500 hover:text-white transition shadow-sm" title="WhatsApp'tan Sor">
+                                <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Ürünler Filtreleme ve Arama Sayfası
+        function renderProducts(container) {
+            container.innerHTML = `
+                <div class="bg-slate-50 py-16 min-h-screen">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 slide-up">
+                            <div>
+                                <h1 class="text-4xl md:text-5xl font-bold text-navy-900 mb-4 tracking-tight">Koleksiyonlarımız</h1>
+                                <p class="text-lg text-slate-600 max-w-2xl">Zengin renk, desen ve iplik seçenekleriyle evinizin ruhuna uygun halıyı keşfedin.</p>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                                <div class="relative">
+                                    <i class="ph ph-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-lg"></i>
+                                    <input type="text" id="search-input" placeholder="Ürün ara..." class="w-full md:w-64 pl-12 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition shadow-sm" onkeyup="filterProducts()">
+                                </div>
+                                <select id="category-filter" class="w-full md:w-48 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-gold-500 text-slate-700 shadow-sm bg-white appearance-none cursor-pointer" onchange="filterProducts()">
+                                    <option value="all">Tüm Kategoriler</option>
+                                    ${state.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Kategori Hapları -->
+                        <div class="flex gap-3 overflow-x-auto pb-4 mb-8 no-scrollbar slide-up stagger-1">
+                            <button onclick="setCategory('all')" class="cat-btn active bg-navy-900 text-white px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap transition border border-navy-900">Hepsi</button>
+                            ${state.categories.map(c => `
+                                <button onclick="setCategory('${c.name}')" class="cat-btn bg-white text-slate-600 px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap hover:bg-slate-100 transition border border-slate-200">${c.name}</button>
+                            `).join('')}
+                        </div>
+                        
+                        <!-- Ürün Grid -->
+                        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 slide-up stagger-2">
+                            ${renderProductCards(state.products)}
+                        </div>
+                        
+                        <div id="no-product-msg" class="hidden text-center py-20">
+                            <i class="ph-fill ph-magnifying-glass text-6xl text-slate-300 mb-4 block"></i>
+                            <h3 class="text-xl font-bold text-navy-900">Ürün Bulunamadı</h3>
+                            <p class="text-slate-500">Arama kriterlerinize uygun halı bulunmuyor.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.setCategory = function(cat) {
+            const filterSelect = document.getElementById('category-filter');
+            if (filterSelect) {
+                filterSelect.value = cat;
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                    if((cat === 'all' && b.innerText === 'Hepsi') || b.innerText === cat) {
+                        b.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
+                        b.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    }
+                });
+                filterProducts();
+            }
+        }
+
+        window.filterProducts = function() {
+            const searchInput = document.getElementById('search-input');
+            const filterSelect = document.getElementById('category-filter');
+            if (!searchInput || !filterSelect) return;
+
+            const search = searchInput.value.toLowerCase();
+            const cat = filterSelect.value;
+            
+            const filtered = state.products.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(search) || p.shortDesc.toLowerCase().includes(search);
+                const matchCat = cat === 'all' || p.category === cat;
+                return matchSearch && matchCat;
+            });
+            
+            const grid = document.getElementById('products-grid');
+            const noMsg = document.getElementById('no-product-msg');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noMsg.classList.remove('hidden');
+            } else {
+                noMsg.classList.add('hidden');
+                grid.innerHTML = renderProductCards(filtered);
+            }
+        }
+
+        function renderProductCards(products) {
+            return products.map(p => productCardHtml(p)).join('');
+        }
+
+        function renderProductDetail(container, productId) {
+            const p = state.products.find(x => x.id === productId);
+            if (!p) { container.innerHTML = `<div class="p-32 text-center text-2xl font-bold text-navy-900">Ürün bulunamadı.</div>`; return; }
+
+            window.updateDetailPrice = function(selectElem) {
+                const opt = selectElem.options[selectElem.selectedIndex];
+                const price = opt.dataset.price;
+                if(price) document.getElementById('det-price').innerText = formatMoney(price);
+            };
+
+            let variantHtml = '';
+            let basePrice = p.discountPrice && p.discountPrice < p.price ? p.discountPrice : p.price;
+            if (p.variants && p.variants.length > 0) {
+                basePrice = p.variants[0].price;
+                variantHtml = `
+                    <div class="mb-8">
+                        <label class="block text-sm font-semibold text-navy-900 mb-3">Ebat Seçiniz (En x Boy)</label>
+                        <select onchange="updateDetailPrice(this)" id="det-variant" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none text-slate-700 font-medium cursor-pointer shadow-sm appearance-none">
+                            ${p.variants.map((v, i) => `<option value="${v.size}" data-price="${v.price}">${v.size} - ${formatMoney(v.price)}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="bg-white pb-24 slide-up">
+                    <div class="bg-slate-50 border-b border-slate-100 py-4">
+                        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 text-sm font-medium text-slate-500 flex items-center gap-2">
+                            <a href="#/" class="hover:text-navy-900 transition"><i class="ph ph-house"></i></a> 
+                            <i class="ph ph-caret-right text-xs"></i> 
+                            <a href="#/products" class="hover:text-navy-900 transition">Koleksiyonlar</a> 
+                            <i class="ph ph-caret-right text-xs"></i> 
+                            <span class="text-navy-900">${p.category}</span>
+                        </div>
+                    </div>
+
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="flex flex-col lg:flex-row gap-16">
+                            
+                            <!-- Sol: Galeri -->
+                            <div class="lg:w-1/2">
+                                <div class="rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 mb-4 aspect-[4/3] img-zoom-container cursor-crosshair relative shadow-sm">
+                                    <img id="main-img" src="${p.images[0]}" class="w-full h-full object-cover">
+                                    ${p.stock === 0 ? `<div class="absolute inset-0 bg-white/60 backdrop-blur-sm flex items-center justify-center"><span class="bg-navy-900 text-white px-6 py-2 rounded-full font-bold text-xl transform -rotate-12">Geçici Süreyle Tükendi</span></div>` : ''}
+                                </div>
+                                ${p.images.length > 1 ? `
+                                    <div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+                                        ${p.images.map(img => `
+                                            <div onclick="document.getElementById('main-img').src='${img}'" class="w-24 h-24 rounded-xl overflow-hidden border-2 border-transparent hover:border-gold-500 cursor-pointer flex-shrink-0 transition">
+                                                <img src="${img}" class="w-full h-full object-cover">
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Sağ: Detaylar -->
+                            <div class="lg:w-1/2 flex flex-col">
+                                <div class="mb-4 flex gap-2">
+                                    <span class="bg-gold-100 text-gold-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">${p.category} Koleksiyonu</span>
+                                    ${p.isCampaignProduct ? `<span class="bg-navy-900 text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Fırsat Ürünü</span>` : ''}
+                                </div>
+                                <h1 class="text-3xl md:text-5xl font-bold text-navy-900 mb-6 leading-tight">${p.name}</h1>
+                                
+                                <div class="flex items-end gap-4 mb-8 pb-8 border-b border-slate-100">
+                                    <span id="det-price" class="text-4xl font-extrabold text-navy-900">${formatMoney(basePrice)}</span>
+                                    ${p.discountPrice && p.discountPrice < p.price ? `<span class="text-slate-400 line-through text-lg mb-1">${formatMoney(p.price)}</span>` : ''}
+                                    <span class="text-slate-400 text-sm mb-1">(KDV Dahil)</span>
+                                </div>
+
+                                <p class="text-slate-600 text-lg mb-8 leading-relaxed">${p.shortDesc}</p>
+
+                                ${variantHtml}
+
+                                <div class="flex items-center gap-4 mb-8">
+                                    ${p.stock > 0 
+                                        ? `<div class="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-lg font-medium"><i class="ph-fill ph-check-circle text-xl"></i> Stokta Mevcut (${p.stock} adet)</div>` 
+                                        : `<div class="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-lg font-medium"><i class="ph-fill ph-x-circle text-xl"></i> Tükendi</div>`
+                                    }
+                                    <div class="flex items-center gap-2 text-slate-600 bg-slate-50 px-4 py-2 rounded-lg font-medium"><i class="ph-fill ph-truck text-xl"></i> Ücretsiz Kargo</div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                                    <button onclick="window.open('${wMsg(p.name + ' ürünü ile ilgileniyorum. Stok ve teslimat bilgisi alabilir miyim?')}')" class="flex-1 bg-green-500 text-white py-5 rounded-xl font-bold text-lg hover:bg-green-600 hover:-translate-y-1 transition-all shadow-lg flex items-center justify-center gap-3" ${p.stock === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
+                                        <i class="ph-fill ph-whatsapp-logo text-2xl"></i> WhatsApp'tan Sipariş Ver
+                                    </button>
+                                </div>
+
+                                <!-- Tab Sistemleri -->
+                                <div class="mt-auto">
+                                    <div class="flex border-b border-slate-200 mb-6 gap-8">
+                                        <button onclick="switchTab('tab-desc')" id="btn-tab-desc" class="tab-active pb-3 text-sm transition">Ürün Açıklaması</button>
+                                        <button onclick="switchTab('tab-specs')" id="btn-tab-specs" class="tab-inactive pb-3 text-sm transition">Teknik Özellikler</button>
+                                        <button onclick="switchTab('tab-delivery')" id="btn-tab-delivery" class="tab-inactive pb-3 text-sm transition">Teslimat & İade</button>
+                                    </div>
+                                    
+                                    <div id="tab-desc" class="text-slate-600 leading-relaxed text-sm">${p.longDesc}</div>
+                                    
+                                    <div id="tab-specs" class="hidden">
+                                        <table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden">
+                                            <tbody>
+                                                <tr class="border-b border-slate-100"><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">İplik / Malzeme</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.material || '-'}</td></tr>
+                                                <tr class="border-b border-slate-100"><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">Renkler</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.color || '-'}</td></tr>
+                                                <tr class="border-b border-slate-100"><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">Hav Kalınlığı</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.thickness || '-'}</td></tr>
+                                                <tr class="border-b border-slate-100"><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">Kullanım Alanı</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.usage || '-'}</td></tr>
+                                                <tr class="border-b border-slate-100"><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">Yıkama/Bakım</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.washing || '-'}</td></tr>
+                                                <tr><th class="px-4 py-3 bg-slate-50 w-1/3 text-navy-900 font-semibold">Garanti</th><td class="px-4 py-3 text-slate-600 bg-white">${p.specs?.warranty || '-'}</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div id="tab-delivery" class="hidden text-slate-600 text-sm leading-relaxed space-y-3">
+                                        <p><strong class="text-navy-900">Teslimat:</strong> Siparişleriniz 1-3 iş günü içerisinde özenle paketlenip sigortalı olarak kargoya teslim edilir. Kargo ücretsizdir.</p>
+                                        <p><strong class="text-navy-900">İade Şartları:</strong> Ürünü teslim aldığınız tarihten itibaren 14 gün içerisinde, kullanılmamış ve orijinal ambalajında olması şartıyla iade edebilirsiniz. Özel ölçü siparişlerinde iade/değişim yapılamamaktadır.</p>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAbout(container) {
+            container.innerHTML = `
+                <div class="bg-white py-20 min-h-[70vh] slide-up">
+                    <div class="max-w-4xl mx-auto px-4 text-center mb-16">
+                        <span class="text-gold-500 font-bold tracking-widest uppercase text-sm mb-4 block">Hakkımızda</span>
+                        <h1 class="text-5xl font-bold text-navy-900 mb-8">Dokunduğumuz Her Zemin,<br>Bir Sanat Eseri.</h1>
+                        <div class="w-24 h-1 bg-gold-500 mx-auto rounded-full mb-8"></div>
+                        <p class="text-xl text-slate-600 leading-relaxed">1998 yılında başlayan serüvenimiz bugün binlerce evin baş köşesini süsleyen bir markaya dönüştü. Meydan Halı olarak geleneksel dokuma sanatını, yenilikçi iplik teknolojileriyle harmanlıyoruz.</p>
+                    </div>
+                    <div class="max-w-[90rem] mx-auto px-4 mb-20">
+                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1600&q=80" class="w-full h-[500px] object-cover rounded-3xl shadow-xl">
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFAQ(container) {
+            container.innerHTML = `
+                <div class="bg-slate-50 py-20 min-h-screen slide-up">
+                    <div class="max-w-3xl mx-auto px-4">
+                        <h1 class="text-4xl font-bold text-navy-900 text-center mb-12">Sıkça Sorulan Sorular</h1>
+                        <div class="space-y-4">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h3 class="font-bold text-lg text-navy-900 mb-2">Özel ölçü seçeneği var mı?</h3>
+                                <p class="text-slate-600">Evet, birçok modelimizde en ve boy seçerek tamamen yaşam alanınıza özel kesim ve overlok yapabilmekteyiz.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h3 class="font-bold text-lg text-navy-900 mb-2">Halılar makinede yıkanabilir mi?</h3>
+                                <p class="text-slate-600">Yıkanabilir serimiz altındaki tüm halılarımız 30 derecede güvenle çamaşır makinesinde yıkanabilir.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Yenilenmiş Formsuz Premium İletişim Sayfası
+        function renderContact(container) {
+            container.innerHTML = `
+                <div class="bg-white py-20 min-h-screen slide-up">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center max-w-3xl mx-auto mb-16">
+                            <span class="text-gold-500 font-bold uppercase tracking-wider text-sm mb-2 block">İletişim & Konum</span>
+                            <h1 class="text-4xl md:text-5xl font-black text-navy-900 tracking-tight">Bizimle İrtibata Geçin</h1>
+                            <p class="text-slate-500 mt-4">Halılarımızı yakından incelemek, projeleriniz için destek almak ve uzman ekibimizle görüşmek için aşağıdaki kanalları kullanabilirsiniz.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                            <!-- Sol Kolon: Premium Bilgi Kartları -->
+                            <div class="lg:col-span-5 flex flex-col gap-6 justify-between">
+                                <!-- Telefon Kartı -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-5 hover:shadow-premium transition duration-300">
+                                    <div class="bg-navy-900 text-gold-400 p-4 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+                                        <i class="ph-bold ph-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-lg mb-1">Doğrudan Telefon Hattı</h3>
+                                        <p class="text-slate-600 text-sm font-medium mb-1">Müşteri Hizmetleri & Satış</p>
+                                        <a href="tel:+905550000000" class="text-gold-600 font-bold text-lg hover:text-gold-700 transition">+90 (555) 000 00 00</a>
+                                    </div>
+                                </div>
+
+                                <!-- WhatsApp Kartı -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-5 hover:shadow-premium transition duration-300">
+                                    <div class="bg-green-500 text-white p-4 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+                                        <i class="ph-bold ph-whatsapp-logo"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-lg mb-1">WhatsApp Sipariş & Destek</h3>
+                                        <p class="text-slate-600 text-sm mb-2">Hızlı fiyat teklifi, ölçü onayı ve fotoğraflı destek hattı.</p>
+                                        <a href="https://wa.me/905550000000" target="_blank" class="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-green-700 transition shadow-sm">
+                                            Sohbete Başla <i class="ph ph-arrow-square-out"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Adres Kartı -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-5 hover:shadow-premium transition duration-300">
+                                    <div class="bg-navy-900 text-gold-400 p-4 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+                                        <i class="ph-bold ph-map-pin"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-lg mb-1">Merkez Showroom</h3>
+                                        <p class="text-slate-600 text-sm leading-relaxed">Merkez Mah. Halıcılar Cad. No:123<br>Şişli / İstanbul</p>
+                                    </div>
+                                </div>
+
+                                <!-- Çalışma Saatleri -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-5 hover:shadow-premium transition duration-300">
+                                    <div class="bg-navy-900 text-gold-400 p-4 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+                                        <i class="ph-bold ph-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-lg mb-2">Çalışma Saatleri</h3>
+                                        <div class="text-xs text-slate-600 space-y-1 font-medium">
+                                            <p class="flex justify-between gap-6"><span>Hafta İçi:</span> <span class="font-bold text-navy-900">09:00 - 19:00</span></p>
+                                            <p class="flex justify-between gap-6"><span>Cumartesi:</span> <span class="font-bold text-navy-900">10:00 - 18:00</span></p>
+                                            <p class="flex justify-between gap-6"><span>Pazar:</span> <span class="text-red-500 font-bold">Kapalı</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sosyal Medya -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center justify-between hover:shadow-premium transition duration-300">
+                                    <span class="font-bold text-navy-900 text-sm">Bizi Takip Edin:</span>
+                                    <div class="flex gap-3">
+                                        <a href="#" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition shadow-sm text-lg text-slate-600"><i class="ph ph-instagram-logo"></i></a>
+                                        <a href="#" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition shadow-sm text-lg text-slate-600"><i class="ph ph-facebook-logo"></i></a>
+                                        <a href="#" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition shadow-sm text-lg text-slate-600"><i class="ph ph-linkedin-logo"></i></a>
+                                        <a href="#" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 hover:border-gold-500 transition shadow-sm text-lg text-slate-600"><i class="ph ph-youtube-logo"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Sağ Kolon: Google Maps Entegrasyonu -->
+                            <div class="lg:col-span-7 h-[450px] lg:h-auto rounded-3xl overflow-hidden shadow-premium border border-slate-200 relative">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.97914441584!2d28.9818817!3d41.0601333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab61cdfd3b2b3%3A0x6739908cfbf600c0!2zxZDevelopingxZ8saSwgSGFsw7FjxLFsYXIgQ2QuLCAtMzQzNjAgxZDevelopingxZ8saS_EsHN0YW5idWw!5e0!3m2!1str!2str!4v1650000000000!5m2!1str!2str" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCampaigns(container) {
+            const list = state.campaigns.filter(c => c.active);
+            container.innerHTML = `
+                <div class="bg-slate-50 py-20 min-h-screen slide-up">
+                    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <h1 class="text-4xl font-bold text-navy-900 mb-16">Sezon Kampanyaları</h1>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
+                            ${list.map(c => `
+                                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden group">
+                                    <img src="${c.image}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                                    <div class="p-8">
+                                        <h3 class="text-2xl font-bold text-navy-900 mb-2">${c.title}</h3>
+                                        <p class="text-slate-600 mb-6">${c.desc}</p>
+                                        <button onclick="navigate('${c.link}')" class="text-navy-900 font-bold border-b-2 border-gold-500 pb-1 hover:text-gold-600 transition">${c.buttonText}</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTestimonials(container) {
+            container.innerHTML = `
+                <div class="bg-white py-24 min-h-[70vh] slide-up text-center">
+                    <h1 class="text-4xl font-bold text-navy-900 mb-16">Müşterilerimizin Deneyimleri</h1>
+                </div>
+            `;
+        }
+
+
+        // --- 5. ADMİN LOGIN & LAYOUT ---
+
+        // Yenilenmiş Glassmorphism SaaS Giriş Ekranı
+        function renderAdminLogin(container) {
+            container.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center bg-navy-950 fade-in px-4 relative overflow-hidden">
+                    <!-- Dynamic Animated Floating Gradients -->
+                    <div class="absolute w-[500px] h-[500px] bg-gold-600/20 rounded-full blur-[120px] top-[-10%] left-[-10%] animate-pulse"></div>
+                    <div class="absolute w-[600px] h-[600px] bg-navy-800/60 rounded-full blur-[150px] bottom-[-20%] right-[-10%]"></div>
+                    
+                    <!-- Glass Login Card -->
+                    <div class="glass-login p-10 md:p-12 rounded-3xl shadow-glass w-full max-w-lg relative z-10 border border-white/10 text-white">
+                        <div class="text-center mb-10">
+                            <div class="w-20 h-20 bg-gold-500 text-navy-950 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-2xl hover:rotate-6 transition duration-300">
+                                <i class="ph-bold ph-shield-check text-4xl"></i>
+                            </div>
+                            <h2 class="text-3xl font-black tracking-tight">Meydan <span class="text-gold-400">ERP</span></h2>
+                            <p class="text-slate-300 text-sm mt-2">Sistem Yönetimi & Cari CRM Kontrol Paneli</p>
+                        </div>
+                        
+                        <form onsubmit="handleAdminLogin(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">E-Posta Adresi</label>
+                                <div class="relative">
+                                    <i class="ph ph-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-xl"></i>
+                                    <input type="email" id="adm-email" required class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition text-white placeholder-slate-500" placeholder="is@meydanhali.com.tr">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Erişim Şifresi</label>
+                                <div class="relative">
+                                    <i class="ph ph-lock-key absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-xl"></i>
+                                    <input type="password" id="adm-pass" required class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition text-white placeholder-slate-500" placeholder="••••••••">
+                                </div>
+                            </div>
+
+                            <div class="text-slate-400 text-xs text-center border-t border-white/5 pt-4">
+                                <i class="ph ph-info"></i> Demo Giriş: Herhangi bir mail/şifre yazarak anında giriş yapabilirsiniz.
+                            </div>
+
+                            <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-navy-950 p-4 rounded-xl font-bold transition shadow-lg hover:shadow-gold-glow flex items-center justify-center gap-2 text-base">
+                                Giriş Yap <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adm-email').value;
+            const pass = document.getElementById('adm-pass').value;
+            
+            // Demo Login: Her şifre ve mail kabul edilir
+            if (email && pass) {
+                localStorage.setItem('mh_auth', 'true');
+                state.isAuth = true;
+                window.navigate('#/admin');
+                showToast('Giriş Başarılı', 'Yönetim sistemi oturumu açıldı.');
+            } else {
+                showToast('Hatalı Bilgi', 'Lütfen tüm alanları doldurun.', 'error');
+            }
+        };
+
+        window.adminLogout = function() {
+            localStorage.setItem('mh_auth', 'false');
+            state.isAuth = false;
+            window.navigate('#/admin/login');
+            showToast('Oturum Kapatıldı', 'Güvenli çıkış yapıldı.');
+        };
+
+        function renderAdminLayout(container, currentHash) {
+            const menu = [
+                { id: '#/admin', icon: 'ph-squares-four', label: 'Dashboard' },
+                { id: '#/admin/products', icon: 'ph-rug', label: 'Ürün Yönetimi' },
+                { id: '#/admin/categories', icon: 'ph-tag', label: 'Kategori Yönetimi' },
+                { id: '#/admin/campaigns_panel', icon: 'ph-megaphone', label: 'Kampanya Yönetimi' },
+                { id: '#/admin/crm', icon: 'ph-users', label: 'Müşteri (CRM)' },
+                { id: '#/admin/installments', icon: 'ph-hand-coins', label: 'Taksit & Cari' }
+            ];
+
+            container.innerHTML = `
+                <div class="flex h-screen bg-slate-100 overflow-hidden fade-in">
+                    <!-- Sol Sidebar -->
+                    <aside class="w-72 bg-navy-950 text-slate-300 flex flex-col flex-shrink-0 shadow-2xl relative z-20">
+                        <div class="p-6 border-b border-white/10 flex items-center gap-2">
+                            <i class="ph-fill ph-rug text-gold-500 text-2xl"></i>
+                            <span class="font-bold text-white text-lg tracking-wider">MEYDAN<span class="text-gold-500">ERP</span></span>
+                        </div>
+                        <div class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+                            ${menu.map(m => `
+                                <a href="${m.id}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition font-medium ${currentHash === m.id ? 'bg-gold-500 text-navy-900 shadow-md' : 'hover:bg-white/5 hover:text-white'}">
+                                    <i class="ph ${m.icon} text-xl"></i> ${m.label}
+                                </a>
+                            `).join('')}
+                        </div>
+                        <div class="p-6 border-t border-white/10 space-y-2">
+                            <button onclick="adminLogout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 font-medium">
+                                <i class="ph ph-sign-out text-xl"></i> Çıkış Yap
+                            </button>
+                            <a href="#/" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 font-medium">
+                                <i class="ph ph-globe text-xl"></i> Mağazaya Dön
+                            </a>
+                        </div>
+                    </aside>
+                    <!-- Sağ İçerik -->
+                    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+                        <header class="bg-white border-b border-slate-200 h-20 px-8 flex items-center justify-between flex-shrink-0">
+                            <h2 class="text-xl font-bold text-navy-900" id="admin-page-title">Yönetim</h2>
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-semibold text-slate-600">Yönetici Paneli</span>
+                                <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                            </div>
+                        </header>
+                        <div class="flex-1 overflow-y-auto p-8" id="admin-view"></div>
+                    </main>
+                </div>
+            `;
+
+            const view = document.getElementById('admin-view');
+            const title = document.getElementById('admin-page-title');
+
+            if (currentHash === '#/admin') { title.innerText = 'SaaS Dashboard'; renderAdminDashboard(view); }
+            else if (currentHash === '#/admin/products') { title.innerText = 'Gelişmiş Ürün Kataloğu'; renderAdminProducts(view); }
+            else if (currentHash === '#/admin/categories') { title.innerText = 'Kategori Yönetim Sistemi'; renderAdminCategories(view); }
+            else if (currentHash === '#/admin/campaigns_panel') { title.innerText = 'Kampanya & Banner Yönetimi'; renderAdminCampaigns(view); }
+            else if (currentHash === '#/admin/crm') { title.innerText = 'Müşteri Cari & CRM Kartları'; renderAdminCRM(view); }
+            else if (currentHash === '#/admin/installments') { title.innerText = 'Açık Hesap Tahsilat Takibi'; renderAdminInstallments(view); }
+        }
+
+        // Gelişmiş Dashboard Görünümü
+        function renderAdminDashboard(container) {
+            let totalSales = 0, totalPaid = 0;
+            state.customers.forEach(c => {
+                totalSales += (c.purchases || []).reduce((s, p) => s + p.amount, 0);
+                totalPaid += (c.payments || []).reduce((s, p) => s + p.amount, 0);
+            });
+            const totalDebt = totalSales - totalPaid;
+
+            container.innerHTML = `
+                <div class="slide-up space-y-8">
+                    <!-- Satır 1: SaaS İstatistik Kartları -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="saas-card p-6 rounded-2xl flex items-center gap-5">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600"><i class="ph-fill ph-users text-3xl"></i></div>
+                            <div><p class="text-xs font-bold text-slate-400 uppercase">Müşteriler</p><p class="text-2xl font-black text-navy-900">${state.customers.length}</p></div>
+                        </div>
+                        <div class="saas-card p-6 rounded-2xl flex items-center gap-5">
+                            <div class="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center text-green-600"><i class="ph-fill ph-chart-line-up text-3xl"></i></div>
+                            <div><p class="text-xs font-bold text-slate-400 uppercase">Satış Hacmi</p><p class="text-2xl font-black text-green-600">${formatMoney(totalSales)}</p></div>
+                        </div>
+                        <div class="saas-card p-6 rounded-2xl flex items-center gap-5">
+                            <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center text-red-600"><i class="ph-fill ph-hand-coins text-3xl"></i></div>
+                            <div><p class="text-xs font-bold text-slate-400 uppercase">Aktif Cari Alacak</p><p class="text-2xl font-black text-red-600">${formatMoney(totalDebt)}</p></div>
+                        </div>
+                        <div class="saas-card p-6 rounded-2xl flex items-center gap-5">
+                            <div class="w-14 h-14 rounded-2xl bg-gold-50 flex items-center justify-center text-gold-600"><i class="ph-fill ph-rug text-3xl"></i></div>
+                            <div><p class="text-xs font-bold text-slate-400 uppercase">Ürün Çeşidi</p><p class="text-2xl font-black text-navy-900">${state.products.length}</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Ekstra SaaS Bilgileri -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="saas-card p-6 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 text-white">
+                            <h4 class="font-bold text-gold-400 mb-1 uppercase text-xs">Aktif Kampanyalar</h4>
+                            <p class="text-3xl font-black">${state.campaigns.filter(c => c.active).length} Kampanya</p>
+                            <p class="text-xs text-slate-400 mt-2">Dinamik banner ve indirim oranları aktif durumda.</p>
+                        </div>
+                        <div class="saas-card p-6 rounded-2xl">
+                            <h4 class="font-bold text-slate-400 mb-1 uppercase text-xs">Kategori Sayısı</h4>
+                            <p class="text-3xl font-black text-navy-900">${state.categories.length} Aktif Sınıf</p>
+                            <p class="text-xs text-slate-500 mt-2">Filtreleme ve ürün eklemede kullanılır.</p>
+                        </div>
+                        <div class="saas-card p-6 rounded-2xl">
+                            <h4 class="font-bold text-slate-400 mb-1 uppercase text-xs">Kampanyalı / Fırsat Halıları</h4>
+                            <p class="text-3xl font-black text-gold-600">${state.products.filter(p => p.isCampaignProduct).length} Fırsat Ürünü</p>
+                            <p class="text-xs text-slate-500 mt-2">İndirim etiketleriyle öne çıkarılan ürünler.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 6. GELİŞMİŞ ÜRÜN YÖNETİMİ ---
+        function renderAdminProducts(container) {
+            container.innerHTML = `
+                <div class="slide-up space-y-6">
+                    <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+                        <div class="font-semibold text-slate-600">Katalog Yönetimi</div>
+                        <button onclick="openProductModal()" class="bg-navy-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-gold-500 transition shadow-md flex items-center gap-2"><i class="ph-bold ph-plus"></i> Yeni Halı Ekle</button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b">
+                                <tr>
+                                    <th class="px-6 py-4">Ürün</th>
+                                    <th class="px-6 py-4">Kategori</th>
+                                    <th class="px-6 py-4">Fiyat / İndirimli</th>
+                                    <th class="px-6 py-4">Ayarlar</th>
+                                    <th class="px-6 py-4 text-right">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${state.products.map(p => `
+                                    <tr class="border-b hover:bg-slate-50 transition">
+                                        <td class="px-6 py-4 flex items-center gap-3">
+                                            <img src="${p.images[0]}" class="w-12 h-12 rounded-lg object-cover border">
+                                            <div><p class="font-bold text-navy-900">${p.name}</p><p class="text-xs text-slate-400">Stok: ${p.stock}</p></div>
+                                        </td>
+                                        <td class="px-6 py-4"><span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded text-xs font-bold border">${p.category}</span></td>
+                                        <td class="px-6 py-4 font-bold text-slate-800">
+                                            ${p.discountPrice ? `<span class="line-through text-xs text-slate-400 mr-2">${formatMoney(p.price)}</span> ${formatMoney(p.discountPrice)}` : formatMoney(p.price)}
+                                        </td>
+                                        <td class="px-6 py-4 space-y-1">
+                                            <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full ${p.showOnHome?'bg-green-500':'bg-slate-300'}"></span> Ana Sayfa</div>
+                                            <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full ${p.isFeatured?'bg-gold-500':'bg-slate-300'}"></span> Öne Çıkan</div>
+                                            <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full ${p.isCampaignProduct?'bg-blue-500':'bg-slate-300'}"></span> Fırsat</div>
+                                        </td>
+                                        <td class="px-6 py-4 text-right space-x-2">
+                                            <button onclick="openProductModal('${p.id}')" class="text-blue-600 hover:bg-blue-100 p-2 rounded-lg"><i class="ph-bold ph-pencil-simple"></i></button>
+                                            <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:bg-red-100 p-2 rounded-lg"><i class="ph-bold ph-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.openProductModal = function(id = null) {
+            const p = id ? state.products.find(x => x.id === id) : null;
+            let varStr = p && p.variants ? p.variants.map(v => `${v.size}:${v.price}`).join('\n') : "";
+
+            const html = `
+                <div class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm flex justify-center items-center z-[100] p-4 fade-in overflow-y-auto">
+                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+                        <div class="border-b px-8 py-5 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                            <h2 class="text-xl font-bold text-navy-900">${p ? 'Ürünü Düzenle' : 'Yeni Halı Ekle'}</h2>
+                            <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 transition text-2xl"><i class="ph ph-x"></i></button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-8">
+                            <form id="prod-form" onsubmit="saveProduct(event, '${id || ''}')" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold mb-2">Halı Adı*</label>
+                                        <input type="text" id="p-name" value="${p ? p.name : ''}" required class="w-full p-3 border rounded-xl outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Kategori Seçimi*</label>
+                                        <select id="p-cat" class="w-full p-3 border rounded-xl outline-none">
+                                            ${state.categories.map(c => `<option value="${c.name}" ${p?.category===c.name?'selected':''}>${c.name}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Stok Durumu / Miktar*</label>
+                                        <input type="number" id="p-stock" value="${p ? p.stock : '10'}" required class="w-full p-3 border rounded-xl outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Normal Fiyat (₺)*</label>
+                                        <input type="number" id="p-price" value="${p ? p.price : ''}" required class="w-full p-3 border rounded-xl outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">İndirimli Satış Fiyatı (₺ - Opsiyonel)</label>
+                                        <input type="number" id="p-disc-price" value="${p && p.discountPrice ? p.discountPrice : ''}" class="w-full p-3 border rounded-xl outline-none">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <h3 class="font-bold text-navy-900 border-b pb-2 mb-3">Ana Sayfa & Vitrin Ayarları</h3>
+                                        <div class="flex flex-wrap gap-8 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                            <div class="flex items-center gap-3">
+                                                <label class="switch"><input type="checkbox" id="p-show-home" ${p?.showOnHome !== false ? 'checked' : ''}><span class="slider"></span></label>
+                                                <span class="text-sm font-semibold text-slate-700">Ana Sayfada Göster</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <label class="switch"><input type="checkbox" id="p-is-featured" ${p?.isFeatured ? 'checked' : ''}><span class="slider"></span></label>
+                                                <span class="text-sm font-semibold text-slate-700">Öne Çıkan Ürün</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <label class="switch"><input type="checkbox" id="p-is-campaign" ${p?.isCampaignProduct ? 'checked' : ''}><span class="slider"></span></label>
+                                                <span class="text-sm font-semibold text-slate-700">Kampanyalı Fırsat Ürünü</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold mb-2">Görsel URL Girişi (Önizlemeli - Virgülle Ayırın)*</label>
+                                        <textarea id="p-img" rows="2" required class="w-full p-3 border rounded-xl outline-none text-xs" onchange="previewImages(this.value)">${p ? p.images.join(', ') : ''}</textarea>
+                                        <div id="image-previews" class="flex gap-4 mt-3 overflow-x-auto pb-2"></div>
+                                    </div>
+
+                                    <div class="md:col-span-2"><label class="block text-sm font-semibold mb-2">Kısa Açıklama*</label><input type="text" id="p-short" value="${p ? p.shortDesc : ''}" required class="w-full p-3 border rounded-xl outline-none"></div>
+                                    <div class="md:col-span-2"><label class="block text-sm font-semibold mb-2">Detaylı Açıklama</label><textarea id="p-long" rows="3" class="w-full p-3 border rounded-xl outline-none">${p ? p.longDesc : ''}</textarea></div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold mb-2">Ebat Varyantları (Örn: 160x230 cm:2500)</label>
+                                        <textarea id="p-var" rows="3" class="w-full p-3 border rounded-xl font-mono text-sm">${varStr}</textarea>
+                                    </div>
+
+                                    <!-- Teknik Özellikler -->
+                                    <div class="md:col-span-2 grid grid-cols-2 gap-4">
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Malzeme</label><input type="text" id="s-mat" value="${p?.specs?.material||''}" class="w-full p-2 border rounded-lg"></div>
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Renk</label><input type="text" id="s-col" value="${p?.specs?.color||''}" class="w-full p-2 border rounded-lg"></div>
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Kalınlık</label><input type="text" id="s-thi" value="${p?.specs?.thickness||''}" class="w-full p-2 border rounded-lg"></div>
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Kullanım Alanı</label><input type="text" id="s-usa" value="${p?.specs?.usage||''}" class="w-full p-2 border rounded-lg"></div>
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Yıkama Talimatı</label><input type="text" id="s-was" value="${p?.specs?.washing||''}" class="w-full p-2 border rounded-lg"></div>
+                                        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Garanti Süresi</label><input type="text" id="s-war" value="${p?.specs?.warranty||''}" class="w-full p-2 border rounded-lg"></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-6 border-t flex justify-end gap-3 bg-slate-50 rounded-b-2xl">
+                            <button type="button" onclick="closeModal()" class="px-6 py-2 bg-slate-200 rounded-xl font-bold">Vazgeç</button>
+                            <button type="submit" form="prod-form" class="bg-navy-900 text-white px-8 py-2 rounded-xl font-bold hover:bg-gold-500 transition">Kaydet</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-container').innerHTML = html;
+            if (p) previewImages(p.images.join(', '));
+        };
+
+        window.previewImages = function(val) {
+            const container = document.getElementById('image-previews');
+            if(!container) return;
+            container.innerHTML = '';
+            const urls = val.split(',').map(s=>s.trim()).filter(Boolean);
+            urls.forEach(url => {
+                container.innerHTML += `<div class="w-20 h-20 rounded-lg overflow-hidden border border-slate-200 flex-shrink-0"><img src="${url}" class="w-full h-full object-cover"></div>`;
+            });
+        };
+
+        window.saveProduct = function(e, id) {
+            e.preventDefault();
+            const varLines = document.getElementById('p-var').value.trim().split('\n');
+            let vars = [];
+            varLines.forEach(l => { const parts = l.split(':'); if(parts.length===2) vars.push({ size: parts[0].trim(), price: Number(parts[1].trim()) }); });
+
+            const item = {
+                id: id || generateId(),
+                name: document.getElementById('p-name').value, 
+                category: document.getElementById('p-cat').value,
+                price: Number(document.getElementById('p-price').value), 
+                discountPrice: document.getElementById('p-disc-price').value ? Number(document.getElementById('p-disc-price').value) : null,
+                stock: Number(document.getElementById('p-stock').value),
+                showOnHome: document.getElementById('p-show-home').checked,
+                isFeatured: document.getElementById('p-is-featured').checked,
+                isCampaignProduct: document.getElementById('p-is-campaign').checked,
+                shortDesc: document.getElementById('p-short').value, 
+                longDesc: document.getElementById('p-long').value,
+                images: document.getElementById('p-img').value.split(',').map(s=>s.trim()).filter(Boolean), 
+                variants: vars,
+                specs: { 
+                    material: document.getElementById('s-mat').value, 
+                    color: document.getElementById('s-col').value, 
+                    thickness: document.getElementById('s-thi').value, 
+                    usage: document.getElementById('s-usa').value, 
+                    washing: document.getElementById('s-was').value, 
+                    warranty: document.getElementById('s-war').value 
+                }
+            };
+
+            if (id) {
+                state.products[state.products.findIndex(x=>x.id===id)] = item;
+                showToast('Güncellendi', 'Halı kartı güncellendi.');
+            } else {
+                state.products.unshift(item);
+                showToast('Eklendi', 'Yeni halı kataloğa eklendi.');
+            }
+            saveData(); window.closeModal(); renderAdminProducts(document.getElementById('admin-view'));
+        };
+
+        window.deleteProduct = function(id) {
+            if(confirm('Ürünü silmek istediğinize emin misiniz?')) {
+                state.products = state.products.filter(p => p.id !== id);
+                saveData();
+                renderAdminProducts(document.getElementById('admin-view'));
+                showToast('Silindi', 'Ürün kaldırıldı.', 'error');
+            }
+        };
+
+
+        // --- 7. KATEGORİ YÖNETİMİ ---
+        function renderAdminCategories(container) {
+            container.innerHTML = `
+                <div class="slide-up space-y-6">
+                    <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+                        <div class="font-semibold text-slate-600">Sistem Kategorileri</div>
+                        <button onclick="openCategoryModal()" class="bg-navy-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-gold-500 transition shadow-md flex items-center gap-2"><i class="ph-bold ph-plus"></i> Yeni Kategori Ekle</button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b">
+                                <tr>
+                                    <th class="px-6 py-4">Kategori Adı</th>
+                                    <th class="px-6 py-4">İkon Sınıfı (Phosphor)</th>
+                                    <th class="px-6 py-4">Sıralama No</th>
+                                    <th class="px-6 py-4 text-right">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${state.categories.sort((a,b)=>a.sortOrder-b.sortOrder).map(c => `
+                                    <tr class="border-b hover:bg-slate-50">
+                                        <td class="px-6 py-4 font-bold text-navy-900 flex items-center gap-2">
+                                            <i class="ph ${c.icon || 'ph-rug'} text-xl text-gold-500"></i> ${c.name}
+                                        </td>
+                                        <td class="px-6 py-4 font-mono text-xs text-slate-500">${c.icon || 'ph-rug'}</td>
+                                        <td class="px-6 py-4 font-semibold text-slate-700">${c.sortOrder || 1}</td>
+                                        <td class="px-6 py-4 text-right space-x-2">
+                                            <button onclick="openCategoryModal('${c.id}')" class="text-blue-600 hover:bg-blue-50 p-2 rounded-lg"><i class="ph-bold ph-pencil-simple"></i></button>
+                                            <button onclick="deleteCategory('${c.id}')" class="text-red-600 hover:bg-red-50/80 p-2 rounded-lg"><i class="ph-bold ph-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.openCategoryModal = function(id = null) {
+            const c = id ? state.categories.find(x => x.id === id) : null;
+            const html = `
+                <div class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm flex justify-center items-center z-[100] p-4 fade-in">
+                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+                        <h2 class="text-2xl font-bold text-navy-900 mb-6">${c ? 'Kategoriyi Düzenle' : 'Kategori Ekle'}</h2>
+                        <form onsubmit="saveCategory(event, '${id||''}')" class="space-y-4">
+                            <div><label class="block text-sm font-semibold mb-2">Kategori Adı*</label><input type="text" id="cat-name" value="${c?.name||''}" required class="w-full p-3 border rounded-xl outline-none"></div>
+                            <div><label class="block text-sm font-semibold mb-2">İkon Kodu (Phosphor Sınıfı)*</label><input type="text" id="cat-icon" value="${c?.icon||'ph-rug'}" required class="w-full p-3 border rounded-xl font-mono"></div>
+                            <div><label class="block text-sm font-semibold mb-2">Görüntüleme Sırası*</label><input type="number" id="cat-sort" value="${c?.sortOrder||1}" required class="w-full p-3 border rounded-xl"></div>
+                            <div class="flex gap-3 pt-4"><button type="button" onclick="closeModal()" class="flex-1 py-3 bg-slate-100 font-bold rounded-xl text-slate-600">İptal</button><button type="submit" class="flex-1 py-3 bg-navy-900 text-white font-bold rounded-xl">Kaydet</button></div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-container').innerHTML = html;
+        };
+
+        window.saveCategory = function(e, id) {
+            e.preventDefault();
+            const item = {
+                id: id || generateId(),
+                name: document.getElementById('cat-name').value,
+                icon: document.getElementById('cat-icon').value,
+                sortOrder: Number(document.getElementById('cat-sort').value)
+            };
+            if(id) {
+                state.categories[state.categories.findIndex(x=>x.id===id)] = item;
+            } else {
+                state.categories.push(item);
+            }
+            saveData(); closeModal(); renderAdminCategories(document.getElementById('admin-view'));
+            showToast('Başarılı', 'Kategori kaydedildi.');
+        };
+
+        window.deleteCategory = function(id) {
+            if(confirm('Kategoriyi silmek istediğinize emin misiniz?')) {
+                state.categories = state.categories.filter(c => c.id !== id);
+                saveData();
+                renderAdminCategories(document.getElementById('admin-view'));
+                showToast('Silindi', 'Kategori silindi.', 'error');
+            }
+        };
+
+
+        // --- 8. KAMPANYA YÖNETİMİ ---
+        function renderAdminCampaigns(container) {
+            container.innerHTML = `
+                <div class="slide-up space-y-6">
+                    <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+                        <div class="font-semibold text-slate-600">Kampanya & Banner Listesi</div>
+                        <button onclick="openCampaignModal()" class="bg-navy-900 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-gold-500 transition shadow-md flex items-center gap-2"><i class="ph-bold ph-plus"></i> Yeni Kampanya Ekle</button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b">
+                                <tr>
+                                    <th class="px-6 py-4">Kampanya Başlığı</th>
+                                    <th class="px-6 py-4">Buton Yazısı</th>
+                                    <th class="px-6 py-4">Sıra No</th>
+                                    <th class="px-6 py-4">Durum</th>
+                                    <th class="px-6 py-4 text-right">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${state.campaigns.sort((a,b)=>a.sortOrder-b.sortOrder).map(c => `
+                                    <tr class="border-b hover:bg-slate-50">
+                                        <td class="px-6 py-4 flex items-center gap-3">
+                                            <img src="${c.image}" class="w-16 h-10 rounded object-cover border">
+                                            <div><p class="font-bold text-navy-900">${c.title}</p><p class="text-xs text-slate-400 line-clamp-1">${c.desc}</p></div>
+                                        </td>
+                                        <td class="px-6 py-4 font-semibold text-slate-600">${c.buttonText}</td>
+                                        <td class="px-6 py-4 font-bold text-slate-700">${c.sortOrder}</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-2.5 py-1 rounded text-xs font-bold ${c.active ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-400'}">${c.active ? 'Yayında' : 'Taslak'}</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right space-x-2">
+                                            <button onclick="openCampaignModal('${c.id}')" class="text-blue-600 hover:bg-blue-100 p-2 rounded-lg"><i class="ph-bold ph-pencil-simple"></i></button>
+                                            <button onclick="deleteCampaign('${c.id}')" class="text-red-600 hover:bg-red-50/80 p-2 rounded-lg"><i class="ph-bold ph-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.openCampaignModal = function(id = null) {
+            const c = id ? state.campaigns.find(x => x.id === id) : null;
+            const html = `
+                <div class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm flex justify-center items-center z-[100] p-4 fade-in">
+                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8">
+                        <h2 class="text-2xl font-bold text-navy-900 mb-6">${c ? 'Kampanyayı Düzenle' : 'Yeni Kampanya Ekle'}</h2>
+                        <form onsubmit="saveCampaign(event, '${id||''}')" class="space-y-4">
+                            <div><label class="block text-sm font-semibold mb-2">Kampanya Başlığı*</label><input type="text" id="camp-title" value="${c?.title||''}" required class="w-full p-3 border rounded-xl outline-none"></div>
+                            <div><label class="block text-sm font-semibold mb-2">Kampanya Açıklaması*</label><textarea id="camp-desc" rows="2" required class="w-full p-3 border rounded-xl outline-none">${c?.desc||''}</textarea></div>
+                            <div><label class="block text-sm font-semibold mb-2">Banner Görsel URL'si*</label><input type="text" id="camp-img" value="${c?.image||''}" required class="w-full p-3 border rounded-xl text-xs"></div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-semibold mb-2">Buton Metni*</label><input type="text" id="camp-btn" value="${c?.buttonText||'İncele'}" required class="w-full p-3 border rounded-xl"></div>
+                                <div><label class="block text-sm font-semibold mb-2">Sıralama No*</label><input type="number" id="camp-sort" value="${c?.sortOrder||1}" required class="w-full p-3 border rounded-xl"></div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border">
+                                <label class="switch"><input type="checkbox" id="camp-active" ${c?.active !== false ? 'checked' : ''}><span class="slider"></span></label>
+                                <span class="text-sm font-semibold text-slate-700">Bu Kampanya Yayında (Aktif)</span>
+                            </div>
+                            <div class="flex gap-3 pt-4"><button type="button" onclick="closeModal()" class="flex-1 py-3 bg-slate-100 font-bold rounded-xl text-slate-600">İptal</button><button type="submit" class="flex-1 py-3 bg-navy-900 text-white font-bold rounded-xl">Kaydet</button></div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-container').innerHTML = html;
+        };
+
+        window.saveCampaign = function(e, id) {
+            e.preventDefault();
+            const item = {
+                id: id || generateId(),
+                title: document.getElementById('camp-title').value,
+                desc: document.getElementById('camp-desc').value,
+                image: document.getElementById('camp-img').value,
+                buttonText: document.getElementById('camp-btn').value,
+                link: "#/products",
+                sortOrder: Number(document.getElementById('camp-sort').value),
+                active: document.getElementById('camp-active').checked
+            };
+            if(id) {
+                state.campaigns[state.campaigns.findIndex(x=>x.id===id)] = item;
+            } else {
+                state.campaigns.push(item);
+            }
+            saveData(); closeModal(); renderAdminCampaigns(document.getElementById('admin-view'));
+            showToast('Başarılı', 'Kampanya güncellendi.');
+        };
+
+        window.deleteCampaign = function(id) {
+            if(confirm('Kampanyayı silmek istediğinize emin misiniz?')) {
+                state.campaigns = state.campaigns.filter(c => c.id !== id);
+                saveData();
+                renderAdminCampaigns(document.getElementById('admin-view'));
+                showToast('Silindi', 'Kampanya silindi.', 'error');
+            }
+        };
+
+
+        // --- 9. CRM VE TAHSİLAT SİSTEMİ ---
+        function renderAdminCRM(container) {
+            container.innerHTML = `
+                <div class="slide-up space-y-6">
+                    <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+                        <div class="font-semibold text-slate-600">Cari Rehber & CRM</div>
+                        <button onclick="openCustomerModal()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-md flex items-center gap-2"><i class="ph-bold ph-user-plus"></i> Yeni Müşteri Kaydet</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${state.customers.map(c => {
+                            const cTot = (c.purchases||[]).reduce((s,p)=>s+p.amount,0);
+                            const cPay = (c.payments||[]).reduce((s,p)=>s+p.amount,0);
+                            const cDebt = cTot - cPay;
+                            return `
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 transition flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-lg font-bold">${c.name.charAt(0)}</div>
+                                        <div>
+                                            <h4 class="font-bold text-navy-900 text-lg">${c.name}</h4>
+                                            <p class="text-xs text-slate-500"><i class="ph-fill ph-phone"></i> ${c.phone}</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="deleteCustomer('${c.id}')" class="text-slate-300 hover:text-red-500 transition" title="Sil"><i class="ph-fill ph-trash text-lg"></i></button>
+                                </div>
+                                
+                                <div class="bg-slate-50 p-4 rounded-xl mb-5 space-y-2 flex-1">
+                                    <div class="flex justify-between text-xs font-semibold"><span class="text-slate-400">Alışveriş:</span> <span class="text-navy-900">${formatMoney(cTot)}</span></div>
+                                    <div class="flex justify-between text-xs font-semibold"><span class="text-slate-400">Kalan Borç:</span> <span class="${cDebt > 0 ? 'text-red-600 font-extrabold' : 'text-green-600 font-bold'}">${formatMoney(cDebt)}</span></div>
+                                    <div class="border-t border-slate-200 pt-2 mt-1">
+                                        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Müşteri Notu</p>
+                                        <p class="text-xs text-slate-600 line-clamp-1 italic mt-0.5" title="${c.notes || '-'}">${c.notes || 'Not eklenmemiş.'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-3 mt-auto">
+                                    <button onclick="openCustomerDetail('${c.id}')" class="bg-navy-900 text-white py-2.5 rounded-xl text-xs font-bold hover:bg-gold-500 hover:text-navy-900 transition flex items-center justify-center gap-1.5 shadow-sm"><i class="ph ph-file-text text-base"></i> Detay Gör</button>
+                                    <button onclick="openCustomerModal('${c.id}')" class="bg-slate-100 text-navy-900 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1.5"><i class="ph ph-pencil-simple text-base"></i> Düzenle</button>
+                                </div>
+                            </div>
+                        `}).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminInstallments(container) {
+            const debtors = state.customers.filter(c => {
+                const tot = (c.purchases||[]).reduce((s,p)=>s+p.amount,0);
+                const pay = (c.payments||[]).reduce((s,p)=>s+p.amount,0);
+                c._debt = tot - pay;
+                return c._debt > 0;
+            });
+
+            container.innerHTML = `
+                <div class="slide-up">
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="p-6 bg-red-50/50 flex flex-col sm:flex-row justify-between items-center border-b gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-navy-900">Açık Cari Ödeme Takibi</h3>
+                                <p class="text-xs text-slate-500 mt-1">Taksiti devam eden açık hesap müşterilerin cari dökümü.</p>
+                            </div>
+                            <div class="bg-red-100 text-red-700 px-4 py-2 rounded-lg font-bold">Bekleyen Toplam Alacak: ${formatMoney(debtors.reduce((s,c)=>s+c._debt,0))}</div>
+                        </div>
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50"><tr><th class="px-6 py-4">Müşteri</th><th class="px-6 py-4">Telefon</th><th class="px-6 py-4">Açık Cari Borç</th><th class="px-6 py-4 text-right">İşlem</th></tr></thead>
+                            <tbody>
+                                ${debtors.map(d => `
+                                    <tr class="border-b hover:bg-slate-50 transition">
+                                        <td class="px-6 py-4 font-bold text-navy-900">${d.name}</td>
+                                        <td class="px-6 py-4 text-slate-600">${d.phone}</td>
+                                        <td class="px-6 py-4 font-extrabold text-red-600">${formatMoney(d._debt)}</td>
+                                        <td class="px-6 py-4 text-right"><button onclick="openCustomerDetail('${d.id}')" class="bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700 transition">Tahsilat Al</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Müşteri Kartı Ekleme / Düzenleme Modalı (CRM için Adres ve Notlar dahil)
+        window.openCustomerModal = function(id = null) {
+            const c = id ? state.customers.find(x => x.id === id) : null;
+            const html = `
+                <div class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm flex justify-center items-center z-[100] p-4 fade-in">
+                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg">
+                        <div class="border-b border-slate-100 px-6 py-4 flex justify-between items-center bg-slate-50 rounded-t-2xl">
+                            <h2 class="text-xl font-bold text-navy-900">${c ? 'Müşteri Kartını Düzenle' : 'Yeni Müşteri Ekle'}</h2>
+                            <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 text-2xl transition"><i class="ph ph-x"></i></button>
+                        </div>
+                        <form onsubmit="saveCustomer(event, '${id || ''}')" class="p-6 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Müşteri Adı Soyadı*</label>
+                                <input type="text" id="c-name" value="${c ? c.name : ''}" required class="w-full p-3 border rounded-xl focus:ring-1 focus:ring-navy-900 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Telefon Numarası*</label>
+                                <input type="text" id="c-phone" value="${c ? c.phone : ''}" required class="w-full p-3 border rounded-xl focus:ring-1 focus:ring-navy-900 outline-none" placeholder="05XX XXX XX XX">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Açık Adres</label>
+                                <textarea id="c-address" rows="2" class="w-full p-3 border rounded-xl focus:ring-1 focus:ring-navy-900 outline-none" placeholder="Teslimat ve fatura adresi...">${c && c.address ? c.address : ''}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Müşteri Notları / Cari Detayı</label>
+                                <textarea id="c-notes" rows="2" class="w-full p-3 border rounded-xl focus:ring-1 focus:ring-navy-900 outline-none" placeholder="Ödeme koşulları, ölçü tercihleri vb...">${c ? c.notes : ''}</textarea>
+                            </div>
+                            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onclick="closeModal()" class="px-5 py-2.5 text-slate-600 font-semibold bg-slate-100 hover:bg-slate-200 rounded-xl transition">İptal</button>
+                                <button type="submit" class="bg-navy-900 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-gold-500 hover:text-navy-900 transition shadow-md">Değişiklikleri Kaydet</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-container').innerHTML = html;
+        }
+
+        window.saveCustomer = function(e, id) {
+            e.preventDefault();
+            const cName = document.getElementById('c-name').value;
+            const cPhone = document.getElementById('c-phone').value;
+            const cAddress = document.getElementById('c-address').value;
+            const cNotes = document.getElementById('c-notes').value;
+
+            if (id) {
+                const idx = state.customers.findIndex(x => x.id === id);
+                state.customers[idx].name = cName;
+                state.customers[idx].phone = cPhone;
+                state.customers[idx].address = cAddress;
+                state.customers[idx].notes = cNotes;
+                showToast('Müşteri Güncellendi', 'Cari kart başarıyla güncellendi.');
+            } else {
+                const newCust = {
+                    id: generateId(),
+                    name: cName,
+                    phone: cPhone,
+                    address: cAddress,
+                    notes: cNotes,
+                    purchases: [],
+                    payments: []
+                };
+                state.customers.unshift(newCust);
+                showToast('Müşteri Eklendi', 'Yeni cari kart başarıyla eklendi.');
+            }
+
+            saveData();
+            closeModal();
+            renderAdminCRM(document.getElementById('admin-view'));
+        }
+
+        window.deleteCustomer = function(id) {
+            if(confirm('Müşteriyi ve tüm cari hesap hareketlerini silmek istediğinize emin misiniz?')) {
+                state.customers = state.customers.filter(c => c.id !== id);
+                saveData();
+                renderAdminCRM(document.getElementById('admin-view'));
+                showToast('Cari Kart Silindi', 'Müşteri sistemden kaldırıldı.', 'error');
+            }
+        }
+
+        // Gelişmiş Full CRM Müşteri Detay Modalı (Taksit ve Cari Bilgiler Dahil)
+        window.openCustomerDetail = function(id) {
+            const c = state.customers.find(x => x.id === id);
+            if(!c) return;
+
+            const cTotal = (c.purchases || []).reduce((sum, p) => sum + Number(p.amount), 0);
+            const cPaid = (c.payments || []).reduce((sum, p) => sum + Number(p.amount), 0);
+            const cRemain = cTotal - cPaid;
+
+            // Taksit Durumu Belirleme
+            let installmentStatusHtml = '';
+            if (cTotal === 0) {
+                installmentStatusHtml = `
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 w-max">
+                        <i class="ph ph-shopping-cart"></i> Satış Bulunmuyor
+                    </span>
+                `;
+            } else if (cRemain === 0) {
+                installmentStatusHtml = `
+                    <span class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 w-max">
+                        <i class="ph-fill ph-check-circle"></i> Tüm Borç Ödendi (Hesap Kapatıldı)
+                    </span>
+                `;
+            } else {
+                installmentStatusHtml = `
+                    <span class="bg-red-100 text-red-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 w-max">
+                        <i class="ph-fill ph-clock"></i> Taksitli Alacak (Ödeme Bekliyor)
+                    </span>
+                `;
+            }
+
+            const modalHtml = `
+                <div class="fixed inset-0 bg-navy-900/80 backdrop-blur-sm flex justify-center items-center z-[100] p-4 fade-in overflow-y-auto">
+                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
+                        
+                        <!-- Header -->
+                        <div class="bg-slate-50 px-8 py-5 flex flex-col sm:flex-row justify-between sm:items-center border-b flex-shrink-0 gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-full bg-navy-900 text-gold-500 flex items-center justify-center text-xl font-bold">${c.name.charAt(0)}</div>
+                                <div>
+                                    <h2 class="text-2xl font-black text-navy-900">${c.name}</h2>
+                                    <p class="text-sm text-slate-500 mt-1 flex items-center gap-3">
+                                        <span><i class="ph-bold ph-phone"></i> ${c.phone || 'Telefon Yok'}</span>
+                                        <span>•</span>
+                                        <span>Müşteri Cari Detay Kartı</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="openCustomerModal('${c.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1"><i class="ph ph-pencil-simple"></i> Cari Kartı Düzenle</button>
+                                <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xl transition"><i class="ph ph-x"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Body -->
+                        <div class="flex-1 overflow-y-auto p-8 bg-slate-100/40 space-y-6">
+                            <!-- Satır 1: Adres, Not ve Taksit Durumu -->
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                                <div class="md:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Açık Adres</h4>
+                                            <p class="text-sm text-slate-800 font-medium mt-1 leading-relaxed">${c.address || '<span class="text-slate-400 italic">Adres girilmemiş.</span>'}</p>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Özel Notlar</h4>
+                                            <p class="text-sm text-slate-800 font-medium mt-1 leading-relaxed">${c.notes || '<span class="text-slate-400 italic">Not girilmemiş.</span>'}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                                    <div>
+                                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Güncel Durum</h4>
+                                        <div class="mt-2">${installmentStatusHtml}</div>
+                                    </div>
+                                    <div class="border-t border-slate-100 pt-3 flex justify-between items-center text-xs">
+                                        <span class="text-slate-400">Kayıtlı Hareket Sayısı:</span>
+                                        <span class="font-bold text-navy-900">${(c.purchases||[]).length + (c.payments||[]).length} adet</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Satır 2: Finansal Özet Kartları -->
+                            <div class="grid grid-cols-3 gap-6">
+                                <div class="bg-white p-6 rounded-2xl border text-center shadow-sm">
+                                    <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-2">Toplam Alışveriş</p>
+                                    <p class="text-3xl font-black text-navy-900">${formatMoney(cTotal)}</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border text-center shadow-sm">
+                                    <p class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-2">Yapılan Ödemeler</p>
+                                    <p class="text-3xl font-black text-green-600">${formatMoney(cPaid)}</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border ${cRemain>0?'border-red-300 bg-red-50':'border-slate-200'} text-center shadow-sm">
+                                    <p class="text-sm font-bold ${cRemain>0?'text-red-500':'text-slate-500'} uppercase tracking-widest mb-2">Kalan Cari Borç</p>
+                                    <p class="text-4xl font-black ${cRemain>0?'text-red-600':'text-navy-900'}">${formatMoney(cRemain)}</p>
+                                </div>
+                            </div>
+
+                            <!-- Satır 3: Satış ve Tahsilat Tabloları -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[400px]">
+                                <!-- Satış Geçmişi -->
+                                <div class="bg-white rounded-2xl border flex flex-col overflow-hidden shadow-sm">
+                                    <div class="p-4 border-b bg-slate-50 flex justify-between items-center">
+                                        <h3 class="font-bold text-navy-900 flex items-center gap-1.5"><i class="ph ph-shopping-bag text-lg text-navy-900"></i> Satın Alınan Ürünler</h3>
+                                        <button onclick="promptPurchase('${c.id}')" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-gold-500 hover:text-navy-900 transition flex items-center gap-1">
+                                            <i class="ph ph-plus"></i> Satış Ekle
+                                        </button>
+                                    </div>
+                                    <div class="flex-1 overflow-y-auto p-2 divide-y divide-slate-100">
+                                        ${(!c.purchases || c.purchases.length === 0) ? `<p class="text-sm text-slate-400 text-center py-10 italic">Satış kaydı bulunmuyor.</p>` : ''}
+                                        ${(c.purchases||[]).map((p,i)=>`
+                                            <div class="p-4 flex justify-between items-center hover:bg-slate-50 transition">
+                                                <div>
+                                                    <p class="font-bold text-navy-900 text-sm">${p.desc}</p>
+                                                    <p class="text-xs text-slate-400 mt-0.5">${formatDate(p.date)}</p>
+                                                </div>
+                                                <div class="flex items-center gap-4">
+                                                    <span class="font-bold text-slate-700 text-sm">${formatMoney(p.amount)}</span>
+                                                    <button onclick="delPur('${c.id}',${i})" class="text-red-300 hover:text-red-600 transition" title="Sil"><i class="ph-fill ph-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <!-- Tahsilat Geçmişi -->
+                                <div class="bg-white rounded-2xl border flex flex-col overflow-hidden shadow-sm">
+                                    <div class="p-4 border-b bg-green-50 flex justify-between items-center">
+                                        <h3 class="font-bold text-green-800 flex items-center gap-1.5"><i class="ph ph-receipt text-lg text-green-800"></i> Ödeme Geçmişi (Tahsilatlar)</h3>
+                                        <button onclick="promptPayment('${c.id}')" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-green-700 transition flex items-center gap-1">
+                                            <i class="ph ph-plus"></i> Ödeme Al (Taksit)
+                                        </button>
+                                    </div>
+                                    <div class="flex-1 overflow-y-auto p-2 divide-y divide-slate-100">
+                                        ${(!c.payments || c.payments.length === 0) ? `<p class="text-sm text-slate-400 text-center py-10 italic">Ödeme kaydı bulunmuyor.</p>` : ''}
+                                        ${(c.payments||[]).map((p,i)=>`
+                                            <div class="p-4 flex justify-between items-center hover:bg-green-50/10 transition">
+                                                <div>
+                                                    <p class="font-bold text-green-800 text-sm">${p.note||'Nakit Ödeme'}</p>
+                                                    <p class="text-xs text-slate-500 mt-0.5">${formatDate(p.date)}</p>
+                                                </div>
+                                                <div class="flex items-center gap-4">
+                                                    <span class="font-bold text-green-600 text-sm">+ ${formatMoney(p.amount)}</span>
+                                                    <button onclick="delPay('${c.id}',${i})" class="text-red-300 hover:text-red-500 transition" title="Sil"><i class="ph-fill ph-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-container').innerHTML = modalHtml;
+        }
+
+        window.promptPurchase = function(cid) {
+            const desc = prompt("Satılan Halı / Detaylı Bilgi:");
+            if(!desc) return;
+            const amount = prompt("Toplam Borç Tutarı (₺):");
+            if(!amount || isNaN(amount)) return;
+            const c = state.customers.find(x=>x.id===cid);
+            if(!c.purchases) c.purchases = [];
+            c.purchases.push({ desc: desc, amount: Number(amount), date: new Date().toISOString() });
+            saveData(); openCustomerDetail(cid); showToast('Eklendi', 'Cari hesaba borç satışı kaydedildi.');
+        }
+
+        window.promptPayment = function(cid) {
+            const amount = prompt("Tahsil Edilen Tutar (₺):");
+            if(!amount || isNaN(amount)) return;
+            const note = prompt("Ödeme Notu (Havale, Nakit, Kredi Kartı vb.):", "Nakit Tahsilat");
+            const c = state.customers.find(x=>x.id===cid);
+            if(!c.payments) c.payments = [];
+            c.payments.push({ amount: Number(amount), note: note||'Nakit', date: new Date().toISOString() });
+            saveData(); openCustomerDetail(cid); showToast('Başarılı', 'Ödeme başarıyla cariden düşüldü.');
+        }
+
+        window.delPur = function(cid, i) {
+            if(confirm('Satış kaydını silmek istediğinize emin misiniz?')) {
+                state.customers.find(x=>x.id===cid).purchases.splice(i,1); saveData(); openCustomerDetail(cid);
+            }
+        }
+
+        window.delPay = function(cid, i) {
+            if(confirm('Ödeme kaydını silmek istediğinize emin misiniz? (Müşterinin borcu tekrar artacaktır)')) {
+                state.customers.find(x=>x.id===cid).payments.splice(i,1); saveData(); openCustomerDetail(cid);
+            }
+        }
+
+        window.closeModal = function() {
+            document.getElementById('modal-container').innerHTML = '';
+            const view = document.getElementById('admin-view');
+            const h = window.location.hash;
+            if(view) {
+                if(h === '#/admin/crm') renderAdminCRM(view);
+                if(h === '#/admin/installments') renderAdminInstallments(view);
+                if(h === '#/admin/categories') renderAdminCategories(view);
+                if(h === '#/admin/campaigns_panel') renderAdminCampaigns(view);
+                if(h === '#/admin/products') renderAdminProducts(view);
+            }
+        };
+
+        // Kategori listesi değişimi ve sekme yönetimi
+        window.switchTab = function(tabId) {
+            ['tab-desc', 'tab-specs', 'tab-delivery'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                const btn = document.getElementById('btn-' + id);
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+
+    </script>
+</body>
+</html>
